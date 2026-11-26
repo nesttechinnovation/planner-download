@@ -255,6 +255,50 @@
       color: #71717a;
     }
 
+    /* Secondary Seasonal Promo Box */
+    .promo-box {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .promo-title {
+      font-size: clamp(0.98rem, 2.6vw, 1.08rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(124, 58, 237, 0.45);
+      color: #ddd6fe;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(124, 58, 237, 0.25);
+      border-color: rgba(124, 58, 237, 0.75);
+      color: #ffffff;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
     footer {
       position: relative;
       z-index: 1;
@@ -307,6 +351,14 @@
       </a>
 
       <p class="helper-text">If the download didn’t start automatically, tap the button above.</p>
+
+      <div class="promo-box">
+        <p class="promo-title">Want to know what to sell this season?</p>
+        <a class="btn-secondary" href="https://nestuge.com/flnpf0qxh" target="_blank" rel="noopener noreferrer">
+          <span>Join here</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </section>
   </main>
 
