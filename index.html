@@ -3,24 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Downloading Your Planner...</title>
-  <!-- Automatically triggers the PDF export 1.5 seconds after the page loads -->
-  <meta http-equiv="refresh" content="1.5;url=https://docs.google.com/document/d/1L2x4Y01J8ERSbFb5k3X7OJC6cW-kqtTCG2CtHyAZnsU/export?format=pdf" />
+  <title>Downloading Your Planner | Ikemesit Aliozor</title>
+  <!-- Automatically triggers the PDF export 1.8 seconds after the page loads -->
+  <meta http-equiv="refresh" content="1.8;url=https://docs.google.com/document/d/1L2x4Y01J8ERSbFb5k3X7OJC6cW-kqtTCG2CtHyAZnsU/export?format=pdf" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient-start: #f8fafc;
-      --bg-gradient-end: #eef2ff;
-      --card-bg: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --success-bg: #ecfdf5;
-      --success-color: #10b981;
-      --border-color: #e2e8f0;
+      --bg-dark: #0a0a0c;
+      --surface-card: rgba(20, 20, 25, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --btn-gradient: linear-gradient(90deg, #7c3aed 0%, #3b82f6 100%);
+      --btn-glow: rgba(124, 58, 237, 0.45);
     }
 
     * {
@@ -30,36 +27,100 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
       color: var(--text-primary);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: clamp(16px, 5vw, 32px);
+      justify-content: space-between;
+      position: relative;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Diagonal ambient spotlight effect matching portfolio hero */
+    .spotlight {
+      position: fixed;
+      top: -20%;
+      left: 15%;
+      width: 65vw;
+      height: 140vh;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.07) 0%, rgba(124, 58, 237, 0.04) 40%, transparent 70%);
+      transform: rotate(-32deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Minimal Top Brand Header */
+    header {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 32px) clamp(20px, 5vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-link {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .brand-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* Main Centered Card */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px clamp(16px, 5vw, 32px) 40px;
+    }
+
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 40px);
-      max-width: 480px;
+      background: var(--surface-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 44px);
+      max-width: 520px;
       width: 100%;
       text-align: center;
-      box-shadow: 
-        0 20px 25px -5px rgba(15, 23, 42, 0.05),
-        0 8px 10px -6px rgba(15, 23, 42, 0.03);
-      animation: fadeUp 0.5s ease-out forwards;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      animation: fadeUp 0.55s ease-out forwards;
     }
 
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
@@ -67,44 +128,73 @@
       }
     }
 
-    .icon-wrapper {
-      width: 64px;
-      height: 64px;
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
       margin: 0 auto 24px;
-      background-color: var(--success-bg);
-      color: var(--success-color);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 3px;
+      background: var(--btn-gradient);
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
     }
 
-    .icon-wrapper svg {
-      width: 32px;
-      height: 32px;
-      stroke-width: 2.5;
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background-color: #141419;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #a78bfa;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
 
     h1 {
-      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.65rem, 4.5vw, 2.2rem);
       font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      line-height: 1.2;
+      margin-bottom: 14px;
       color: var(--text-primary);
     }
 
-    p {
+    .subtitle {
       font-size: clamp(0.95rem, 2.5vw, 1.05rem);
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
       margin-bottom: 28px;
     }
 
     .progress-track {
       width: 100%;
-      height: 6px;
-      background-color: #f1f5f9;
+      height: 5px;
+      background-color: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 28px;
@@ -113,9 +203,9 @@
     .progress-bar {
       height: 100%;
       width: 0%;
-      background-color: var(--accent);
+      background: var(--btn-gradient);
       border-radius: 999px;
-      animation: loadProgress 1.5s ease-in-out forwards;
+      animation: loadProgress 1.8s ease-in-out forwards;
     }
 
     @keyframes loadProgress {
@@ -123,61 +213,90 @@
       100% { width: 100%; }
     }
 
-    .btn-download {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
-      padding: 14px 24px;
-      background-color: var(--accent);
+      padding: 15px 28px;
+      background: var(--btn-gradient);
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       text-decoration: none;
-      border-radius: 12px;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      border-radius: 999px;
+      box-shadow: 0 8px 25px -4px var(--btn-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-download:hover {
-      background-color: var(--accent-hover);
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -2px rgba(124, 58, 237, 0.65);
     }
 
-    .btn-download:active {
+    .btn-primary:active {
       transform: scale(0.98);
     }
 
     .helper-text {
       margin-top: 16px;
-      margin-bottom: 0;
-      font-size: 0.85rem;
-      color: #64748b;
+      font-size: 0.83rem;
+      color: #71717a;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: #52525b;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="icon-wrapper" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-    </div>
+  <div class="spotlight" aria-hidden="true"></div>
 
-    <h1>Congratulations! Your planner is being downloaded.</h1>
-    <p>We’re preparing your PDF copy right now. Your browser download will begin automatically in a moment.</p>
+  <header>
+    <a href="https://www.ikemesitaliozor.com" class="monogram" aria-label="Ikemesit Aliozor Home">IK</a>
+    <a href="https://www.ikemesitaliozor.com" class="brand-link">ikemesitaliozor.com &nearr;</a>
+  </header>
 
-    <div class="progress-track" role="progressbar" aria-label="Download progress">
-      <div class="progress-bar"></div>
-    </div>
+  <main>
+    <section class="card">
+      <div class="avatar-ring">
+        <img 
+          src="https://cdn.sanity.io/images/skydow5w/production/242f88c1f1f4a724ca03765794bb544f565252ed-864x1184.png?rect=43,321,768,768&w=600&h=600" 
+          alt="Ikemesit Aliozor" 
+        />
+      </div>
 
-    <a class="btn-download" href="https://docs.google.com/document/d/1L2x4Y01J8ERSbFb5k3X7OJC6cW-kqtTCG2CtHyAZnsU/export?format=pdf">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-      </svg>
-      Download Planner Manually
-    </a>
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        Preparing your PDF download
+      </div>
 
-    <p class="helper-text">Didn’t start automatically? Tap the button above.</p>
+      <h1>Congratulations! Your planner is being downloaded.</h1>
+      <p class="subtitle">
+        Thank you for downloading. Your copy is starting automatically—check your browser’s downloads folder in a moment.
+      </p>
+
+      <div class="progress-track" role="progressbar" aria-label="Download progress">
+        <div class="progress-bar"></div>
+      </div>
+
+      <a class="btn-primary" href="https://docs.google.com/document/d/1L2x4Y01J8ERSbFb5k3X7OJC6cW-kqtTCG2CtHyAZnsU/export?format=pdf">
+        <span>Download Planner Now</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+
+      <p class="helper-text">If the download didn’t start automatically, tap the button above.</p>
+    </section>
   </main>
+
+  <footer>
+    &copy; Ikemesit Aliozor
+  </footer>
 </body>
 </html>
