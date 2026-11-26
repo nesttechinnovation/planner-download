@@ -25,6 +25,7 @@
       --btn-glow: rgba(124, 58, 237, 0.45);
     }
 
+    /* Fixed typo: changed '-' to '*' so default browser margins reset properly */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -62,22 +63,22 @@
       width: 100%;
       max-width: 1100px;
       margin: 0 auto;
-      padding: clamp(20px, 4vw, 32px) clamp(20px, 5vw, 40px);
+      padding: 16px clamp(20px, 5vw, 40px);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .monogram {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       color: var(--text-primary);
@@ -85,7 +86,7 @@
     }
 
     .brand-link {
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
       text-decoration: none;
       transition: color 0.2s ease;
@@ -102,7 +103,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px clamp(16px, 5vw, 32px) 40px;
+      padding: 8px clamp(16px, 5vw, 32px) 24px;
     }
 
     .card {
@@ -110,9 +111,10 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 44px);
-      max-width: 520px;
+      border-radius: 22px;
+      /* Tighter vertical padding, slightly wider card to reduce line wrapping */
+      padding: clamp(24px, 4vw, 32px) clamp(22px, 5vw, 38px);
+      max-width: 560px;
       width: 100%;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
@@ -130,14 +132,22 @@
       }
     }
 
+    /* Compact avatar + status pill row */
+    .top-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .avatar-ring {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 22px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      padding: 3px;
+      padding: 2.5px;
       background: var(--btn-gradient);
-      box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
     }
 
     .avatar-ring img {
@@ -152,21 +162,20 @@
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      gap: 7px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: rgba(124, 58, 237, 0.14);
       border: 1px solid rgba(124, 58, 237, 0.35);
       color: #c4b5fd;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.02em;
-      margin-bottom: 18px;
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background-color: #a78bfa;
       animation: pulse 1.4s infinite;
@@ -179,35 +188,35 @@
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.9rem, 5vw, 2.45rem);
+      font-size: clamp(1.7rem, 4.5vw, 2.15rem);
       font-weight: 700;
       line-height: 1.15;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       color: var(--text-primary);
     }
 
     .download-subheading {
-      font-size: clamp(1.05rem, 3vw, 1.25rem);
+      font-size: clamp(0.98rem, 2.6vw, 1.12rem);
       font-weight: 600;
       color: #e4e4e7;
-      line-height: 1.35;
-      margin-bottom: 14px;
+      line-height: 1.3;
+      margin-bottom: 8px;
     }
 
     .subtitle {
-      font-size: clamp(0.92rem, 2.4vw, 1rem);
+      font-size: clamp(0.88rem, 2.2vw, 0.94rem);
       color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 26px;
+      line-height: 1.5;
+      margin-bottom: 18px;
     }
 
     .progress-track {
       width: 100%;
-      height: 5px;
+      height: 4px;
       background-color: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 28px;
+      margin-bottom: 18px;
     }
 
     .progress-bar {
@@ -227,22 +236,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      padding: 15px 28px;
+      padding: 13px 24px;
       background: var(--btn-gradient);
       color: #ffffff;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 600;
       text-decoration: none;
       border-radius: 999px;
-      box-shadow: 0 8px 25px -4px var(--btn-glow);
+      box-shadow: 0 8px 22px -4px var(--btn-glow);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px -2px rgba(124, 58, 237, 0.65);
+      box-shadow: 0 12px 28px -2px rgba(124, 58, 237, 0.65);
     }
 
     .btn-primary:active {
@@ -250,47 +259,51 @@
     }
 
     .helper-text {
-      margin-top: 16px;
-      font-size: 0.83rem;
+      margin-top: 10px;
+      font-size: 0.78rem;
       color: #71717a;
     }
 
-    /* Secondary Seasonal Promo Box */
+    /* Compact horizontal promo bar */
     .promo-box {
-      margin-top: 28px;
-      padding: 20px;
-      border-radius: 16px;
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
     }
 
     .promo-title {
-      font-size: clamp(0.98rem, 2.6vw, 1.08rem);
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 12px;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px 22px;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(124, 58, 237, 0.14);
+      background: rgba(124, 58, 237, 0.16);
       border: 1px solid rgba(124, 58, 237, 0.45);
       color: #ddd6fe;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
     .btn-secondary:hover {
-      background: rgba(124, 58, 237, 0.25);
+      background: rgba(124, 58, 237, 0.28);
       border-color: rgba(124, 58, 237, 0.75);
       color: #ffffff;
     }
@@ -299,12 +312,23 @@
       transform: scale(0.98);
     }
 
+    /* Stack cleanly only on very narrow screens */
+    @media (max-width: 440px) {
+      .promo-box {
+        flex-direction: column;
+        text-align: center;
+      }
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+
     footer {
       position: relative;
       z-index: 1;
       text-align: center;
-      padding: 16px;
-      font-size: 0.8rem;
+      padding: 12px;
+      font-size: 0.78rem;
       color: #52525b;
     }
   </style>
@@ -319,26 +343,28 @@
 
   <main>
     <section class="card">
-      <div class="avatar-ring">
-        <img 
-          src="https://cdn.sanity.io/images/skydow5w/production/242f88c1f1f4a724ca03765794bb544f565252ed-864x1184.png?rect=43,321,768,768&w=200&h=200&fm=webp&q=85" 
-          alt="Ikemesit Aliozor"
-          width="90"
-          height="90"
-          fetchpriority="high"
-          decoding="sync"
-        />
-      </div>
+      <div class="top-identity">
+        <div class="avatar-ring">
+          <img 
+            src="https://cdn.sanity.io/images/skydow5w/production/242f88c1f1f4a724ca03765794bb544f565252ed-864x1184.png?rect=43,321,768,768&w=200&h=200&fm=webp&q=85" 
+            alt="Ikemesit Aliozor"
+            width="68"
+            height="68"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </div>
 
-      <div class="status-badge">
-        <span class="pulse-dot"></span>
-        Preparing your PDF download
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          Preparing your PDF download
+        </div>
       </div>
 
       <h1>Congratulations!</h1>
       <p class="download-subheading">Your planner is being downloaded.</p>
       <p class="subtitle">
-        Thank you for downloading. Your copy is starting automatically—check your browser’s downloads folder in a moment.
+        Your copy is starting automatically—check your downloads folder in a moment.
       </p>
 
       <div class="progress-track" role="progressbar" aria-label="Download progress">
