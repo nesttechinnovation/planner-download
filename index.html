@@ -6,6 +6,11 @@
   <title>Downloading Your Planner | Ikemesit Aliozor</title>
   <!-- Automatically triggers the PDF export 1.8 seconds after the page loads -->
   <meta http-equiv="refresh" content="1.8;url=https://docs.google.com/document/d/1L2x4Y01J8ERSbFb5k3X7OJC6cW-kqtTCG2CtHyAZnsU/export?format=pdf" />
+  
+  <!-- Preload optimized 200x200 WebP portrait for instant rendering -->
+  <link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
+  <link rel="preload" as="image" href="https://cdn.sanity.io/images/skydow5w/production/242f88c1f1f4a724ca03765794bb544f565252ed-864x1184.png?rect=43,321,768,768&w=200&h=200&fm=webp&q=85" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +44,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Diagonal ambient spotlight effect matching portfolio hero */
     .spotlight {
       position: fixed;
       top: -20%;
@@ -52,7 +56,6 @@
       z-index: 0;
     }
 
-    /* Minimal Top Brand Header */
     header {
       position: relative;
       z-index: 1;
@@ -92,7 +95,6 @@
       color: var(--text-primary);
     }
 
-    /* Main Centered Card */
     main {
       position: relative;
       z-index: 1;
@@ -114,13 +116,13 @@
       width: 100%;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
-      animation: fadeUp 0.55s ease-out forwards;
+      animation: fadeUp 0.45s ease-out forwards;
     }
 
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(12px);
       }
       to {
         opacity: 1;
@@ -131,7 +133,7 @@
     .avatar-ring {
       width: 96px;
       height: 96px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       border-radius: 50%;
       padding: 3px;
       background: var(--btn-gradient);
@@ -177,18 +179,26 @@
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+      font-size: clamp(1.9rem, 5vw, 2.45rem);
       font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 14px;
+      line-height: 1.15;
+      margin-bottom: 8px;
       color: var(--text-primary);
     }
 
+    .download-subheading {
+      font-size: clamp(1.05rem, 3vw, 1.25rem);
+      font-weight: 600;
+      color: #e4e4e7;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
     .subtitle {
-      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      font-size: clamp(0.92rem, 2.4vw, 1rem);
       color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 28px;
+      line-height: 1.6;
+      margin-bottom: 26px;
     }
 
     .progress-track {
@@ -267,8 +277,12 @@
     <section class="card">
       <div class="avatar-ring">
         <img 
-          src="https://cdn.sanity.io/images/skydow5w/production/242f88c1f1f4a724ca03765794bb544f565252ed-864x1184.png?rect=43,321,768,768&w=600&h=600" 
-          alt="Ikemesit Aliozor" 
+          src="https://cdn.sanity.io/images/skydow5w/production/242f88c1f1f4a724ca03765794bb544f565252ed-864x1184.png?rect=43,321,768,768&w=200&h=200&fm=webp&q=85" 
+          alt="Ikemesit Aliozor"
+          width="90"
+          height="90"
+          fetchpriority="high"
+          decoding="sync"
         />
       </div>
 
@@ -277,7 +291,8 @@
         Preparing your PDF download
       </div>
 
-      <h1>Congratulations! Your planner is being downloaded.</h1>
+      <h1>Congratulations!</h1>
+      <p class="download-subheading">Your planner is being downloaded.</p>
       <p class="subtitle">
         Thank you for downloading. Your copy is starting automatically—check your browser’s downloads folder in a moment.
       </p>
